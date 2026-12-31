@@ -102,9 +102,13 @@ function ReviewRow({ label, value }) {
   );
 }
 
-function QuickSetup({ onComplete }) {
+function QuickSetup({ onComplete, ownerDetails }) {
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState(initialValues);
+const [values, setValues] = useState(() => ({
+  ...initialValues,
+  ownerName: ownerDetails?.fullName || initialValues.ownerName,
+  phone: ownerDetails?.phone || initialValues.phone
+}));
   const [errors, setErrors] = useState({});
   const [completed, setCompleted] = useState(false);
 
