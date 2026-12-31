@@ -110,7 +110,7 @@ function LoginPage() {
 
           <div className="login-heading">
             <span className="login-welcome">
-              WELCOME BACK
+              WELCOME BACK!
             </span>
             <h2>Sign in to your account</h2>
             <p>
