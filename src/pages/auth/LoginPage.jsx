@@ -14,15 +14,16 @@ import {
 
 import './LoginPage.css';
 
-function LoginPage() {
+function LoginPage({ onLogin })  {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [notice, setNotice] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setNotice('Authentication will be connected in the backend phase.');
-  };
+const handleSubmit = (e) => {
+  e.preventDefault();
+  onLogin?.();
+};
+
 
   return (
     <main className="login-layout">
