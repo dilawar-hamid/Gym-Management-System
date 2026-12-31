@@ -625,3 +625,10 @@ html, body, #root {
 .login-layout input:focus-visible {
   outline-offset: 2px;
 }
+.login-demo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}

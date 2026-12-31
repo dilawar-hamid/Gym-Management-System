@@ -1,5 +1,5 @@
-
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Dumbbell,
   Mail,
@@ -15,13 +15,39 @@ import {
 import './LoginPage.css';
 
 function LoginPage({ onLogin })  {
-  const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
-  const [notice, setNotice] = useState('');
+const [showPassword, setShowPassword] = useState(false);
+const [rememberMe, setRememberMe] = useState(true);
+const [notice, setNotice] = useState('');
+const [identifier, setIdentifier] = useState('');
+const [password, setPassword] = useState('');
+const [isSubmitting, setIsSubmitting] = useState(false);
 
-const handleSubmit = (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
-  onLogin?.();
+  setNotice('');
+
+  if (!identifier.trim() || !password) {
+    setNotice('Please enter your email/phone and password.');
+    return;
+  }
+
+  setIsSubmitting(true);
+
+  try {
+    const result = await onLogin?.({
+      identifier,
+      password,
+      rememberMe
+    });
+
+    if (result?.ok === false) {
+      setNotice(result.message || 'Unable to sign in.');
+    }
+  } catch (error) {
+    setNotice(error.message || 'Unable to sign in. Please try again.');
+  } finally {
+    setIsSubmitting(false);
+  }
 };
 
 
@@ -129,12 +155,14 @@ const handleSubmit = (e) => {
               <div className="login-input-wrap">
                 <Mail size={19} />
                 <input
-                  id="identifier"
-                  type="text"
-                  placeholder="Enter email or phone number"
-                  autoComplete="username"
-                  required
-                />
+  id="identifier"
+  type="text"
+  placeholder="Enter email or phone number"
+  autoComplete="username"
+  value={identifier}
+  onChange={(e) => setIdentifier(e.target.value)}
+  required
+/>
               </div>
             </div>
 
@@ -143,26 +171,25 @@ const handleSubmit = (e) => {
                 <label htmlFor="password">
                   Password
                 </label>
-                <button
-                  type="button"
-                  className="login-text-button"
-                  onClick={() =>
-                    setNotice('Password recovery will be added in the next phase.')
-                  }
-                >
-                  Forgot Password?
-                </button>
+                <Link
+  to="/forgot-password"
+  className="login-text-button"
+>
+  Forgot Password?
+</Link>
               </div>
 
               <div className="login-input-wrap">
                 <LockKeyhole size={19} />
                 <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
-                  required
-                />
+  id="password"
+  type={showPassword ? 'text' : 'password'}
+  placeholder="Enter your password"
+  autoComplete="current-password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  required
+/>
 
                 <button
                   type="button"
@@ -187,20 +214,21 @@ const handleSubmit = (e) => {
               <span>Remember me</span>
             </label>
 
-            <button type="submit" className="login-submit">
-              Sign In
-              <ArrowRight size={18} />
-            </button>
-
             <button
-              type="button"
-              className="login-demo-button"
-              onClick={() =>
-                setNotice('Demo account will be enabled when sample data is integrated.')
-              }
-            >
-              Try Demo Account
-            </button>
+  type="submit"
+  className="login-submit"
+  disabled={isSubmitting}
+>
+  {isSubmitting ? 'Signing In...' : 'Sign In'}
+  <ArrowRight size={18} />
+</button>
+
+            <Link
+  to="/signup"
+  className="login-demo-button"
+>
+  Create a New Gym Account
+</Link>
 
             {notice && (
               <p className="login-notice" role="status">

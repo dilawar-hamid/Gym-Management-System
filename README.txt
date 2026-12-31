@@ -1,26 +1,105 @@
-GYM MANAGEMENT LOGIN VISUAL FIX — V2
+1. Sabse pehle complete application ka flow lock karte hain
+New Gym Owner
+1. Sign Up
+   
+   Owner name, email, phone, password, confirm password.
+2. Quick Setup
+   
+   Gym information, membership fees, preferences.
+3. Dashboard
+   
+   First-time workspace access.
+Existing Gym Owner
+1. Login — registered account credentials.
+2. Dashboard — setup already complete ho to direct access.
+3. Quick Setup — setup incomplete ho to yahan return.
+4. Logout — session end, saved demo data preserved.
 
-This patch fixes two issues found in the previous patch:
-1. The previous bundled gym-login-bg.png was truncated; its lower portion was black.
-   This ZIP contains a complete, validated WebP background with the dumbbell rack visible.
-2. The login panel had excessive left padding (22vw), pushing the form too far right.
-   The form is now moved left and centered within the safe white area beside the diagonal.
+Ye flow frontend state se simulate hoga. Abhi Signup ya Login actual account verification nahi karenge.
+2. Complete pages aur functionality ki planning
+Main application ko in modules mein divide karunga:
+Module	Pages / functionality
+Authentication	Signup, Login, Forgot Password
+Onboarding	Quick Setup
+Dashboard	Overview, statistics, recent activity
+Members	Member list, add, edit, details, search
+Memberships	Plans, duration, fees, status
+Fee Collection	Collect fee, payment history, pending dues
+Expenses	Add expense, expense history, categories
+Reports	Collection, expenses, membership reports
+Notifications	Due reminders, expiry reminders
+Settings	Gym profile, fees, preferences, reminders
+Account	Owner profile, password UI, logout
+Staff Management	Staff accounts, roles and permissions — planned module
+Is tarah sirf Signup add karke rukenge nahi. Aage ke modules ke liye bhi clear jagah hogi.
+3. Proposed frontend folder architecture
 
-Also included:
-- Reduced dark overlays so gym equipment remains visible behind the hero text.
-- Background crop shifted right so the dumbbell rack appears in the visible hero region.
-- Horizontal overflow protection while preserving normal vertical scrolling.
-- Existing diagonal lime separator retained and aligned with the white panel.
-- Existing mobile centered login-card rules retained.
+src/
+│
+├── app/
+│   ├── AppRouter.jsx
+│   └── routeConfig.js
+│
+├── components/
+│   ├── common/
+│   ├── forms/
+│   └── navigation/
+│
+├── context/
+│   └── AppContext.jsx
+│
+├── layouts/
+│   ├── AuthLayout.jsx
+│   └── DashboardLayout.jsx
+│
+├── pages/
+│   ├── auth/
+│   │   ├── SignupPage.jsx
+│   │   ├── LoginPage.jsx
+│   │   └── ForgotPasswordPage.jsx
+│   │
+│   ├── setup/
+│   │   └── QuickSetup.jsx
+│   │
+│   ├── dashboard/
+│   │   └── Dashboard.jsx
+│   │
+│   ├── members/
+│   ├── memberships/
+│   ├── payments/
+│   ├── expenses/
+│   ├── reports/
+│   ├── notifications/
+│   └── settings/
+│
+├── data/
+│   └── mockData.js
+│
+├── utils/
+│   ├── validation.js
+│   └── formatters.js
+│
+├── styles/
+│   ├── variables.css
+│   └── global.css
+│
+├── assets/
+│
+├── App.jsx
+└── main.jsx
 
-HOW TO APPLY:
-1. Extract this ZIP directly into:
-   C:\Users\Lenovo\Desktop\SaaS\gym
-2. Allow the existing LoginPage.css to be replaced.
-3. The new image is saved as src/assets/gym-login-bg.webp.
-4. Keep LoginPage.jsx unchanged.
-5. Save files and hard-refresh the browser with Ctrl+Shift+R.
 
-Contents:
-- src/pages/auth/LoginPage.css
-- src/assets/gym-login-bg.webp
+
+Architecture ka principle: Pages apna UI handle karenge, layouts shared structure, context frontend application state aur utilities reusable logic. Database-specific code abhi nahi hoga.
+4. Implementation ka order
+1. Frontend routing aur application foundation.
+2. Signup page.
+3. Login aur Forgot Password pages.
+4. Signup → Quick Setup → Dashboard flow.
+5. Returning login, refresh aur logout behavior.
+6. Dashboard layout aur navigation.
+7. Members, Memberships aur Payments.
+8. Expenses, Reports aur Notifications.
+9. Settings, Account aur Staff Management.
+10. Responsive design aur complete application testing.
+Har phase ke baad build aur functionality test hogi. Existing Login aur Quick Setup ka approved design preserve karenge.
