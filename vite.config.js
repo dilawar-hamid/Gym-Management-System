@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/Gym-Management-System/',
+  base: '/',
   devtools: {
     apply: 'serve',
   },
