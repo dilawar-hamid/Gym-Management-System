@@ -19,7 +19,9 @@ import {
   UsersRound,
   LogOut,
   Menu,
-  X
+  X,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 import { useApp } from '../context/AppContext';
@@ -122,18 +124,44 @@ function AppLayout({ title, children }) {
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
+  // Restore the previously selected theme.
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('gym-management-theme-v1') === 'dark'
+        ? 'dark'
+        : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
   const gymName =
     currentAccount?.gymProfile?.gymName || 'Your Gym';
 
   const ownerName =
     currentAccount?.fullName || 'Gym Owner';
 
+  // Save theme preference.
+  useEffect(() => {
+    try {
+      localStorage.setItem('gym-management-theme-v1', theme);
+    } catch {
+      // Theme continues working for the current session.
+    }
+  }, [theme]);
+
   useEffect(() => {
     setMobileNavOpen(false);
   }, [location.pathname]);
 
+  const toggleTheme = () => {
+    setTheme((previous) =>
+      previous === 'light' ? 'dark' : 'light'
+    );
+  };
+
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
 
       {/* Sidebar */}
 
@@ -175,6 +203,7 @@ function AppLayout({ title, children }) {
 
           <div className="app-workspace-info">
             <span>ACTIVE WORKSPACE</span>
+
             <strong title={gymName}>
               {gymName}
             </strong>
@@ -237,6 +266,7 @@ function AppLayout({ title, children }) {
 
           <div className="app-owner-info">
             <span>LOGGED IN AS</span>
+
             <strong title={ownerName}>
               {ownerName}
             </strong>
@@ -287,6 +317,31 @@ function AppLayout({ title, children }) {
           </div>
 
           <div className="app-topbar-right">
+
+            {/* Theme Toggle */}
+
+            <button
+              type="button"
+              className="app-theme-toggle"
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'light'
+                  ? 'Switch to dark theme'
+                  : 'Switch to light theme'
+              }
+              aria-pressed={theme === 'dark'}
+              title={
+                theme === 'light'
+                  ? 'Switch to dark theme'
+                  : 'Switch to light theme'
+              }
+            >
+              {theme === 'light' ? (
+                <Sun size={19} />
+              ) : (
+                <Moon size={19} />
+              )}
+            </button>
 
             <div className="app-topbar-owner">
 

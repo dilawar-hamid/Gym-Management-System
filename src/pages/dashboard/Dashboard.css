@@ -291,3 +291,29 @@
     text-align: left;
   }
 }
+
+
+/* =====================================
+   DASHBOARD DARK THEME DETAILS
+===================================== */
+
+.app-shell[data-theme='dark'] .dashboard-status {
+  border-color: #41552D;
+  background: #26351D;
+  color: #B7E77A;
+}
+
+.app-shell[data-theme='dark'] .dashboard-details-grid
+.dashboard-detail-item {
+  border-bottom-color: #2B352D;
+}
+
+.app-shell[data-theme='dark'] .dashboard-empty-state {
+  border-color: #34452A;
+  background: #1D2819;
+  color: #B7E77A;
+}
+
+.app-shell[data-theme='dark'] .dashboard-empty-state p {
+  color: #B5C4A9;
+}
