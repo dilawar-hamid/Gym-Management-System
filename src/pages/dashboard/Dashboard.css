@@ -1,111 +1,52 @@
+/* =====================================
+   DASHBOARD
+===================================== */
 
 .dashboard-page {
-  min-height: 100vh;
-  background: var(--color-background);
+  width: 100%;
+  min-height: 100%;
+  background: transparent;
   color: var(--color-text);
-}
-
-.dashboard-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 72px;
-  padding: 0 clamp(20px, 5vw, 64px);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.dashboard-brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--color-text);
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.dashboard-brand-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--color-primary);
-  color: #19200f;
-}
-
-.dashboard-topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.dashboard-gym-label {
-  max-width: 220px;
-  overflow: hidden;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dashboard-logout {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 39px;
-  padding: 0 13px;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  transition: var(--transition-fast);
-}
-
-.dashboard-logout:hover {
-  border-color: var(--color-primary-hover);
-  color: var(--color-text);
-  background: var(--color-primary-soft);
 }
 
 .dashboard-content {
-  width: min(100% - 48px, 1160px);
+  width: 100%;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 42px 0 55px;
+  padding: 4px 0 35px;
 }
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
 
 .dashboard-welcome {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .dashboard-eyebrow {
   display: block;
   margin-bottom: 9px;
-  color: #719f2c;
-  font-size: 11px;
+  color: #719F2C;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-.dashboard-welcome h1 {
-  margin-bottom: 9px;
-  font-size: clamp(25px, 3vw, 32px);
-  letter-spacing: -1px;
+.dashboard-welcome h2 {
+  margin-bottom: 8px;
+  font-size: clamp(23px, 3vw, 29px);
+  letter-spacing: -0.8px;
 }
 
 .dashboard-welcome p {
   max-width: 560px;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -115,11 +56,11 @@
   gap: 8px;
   flex-shrink: 0;
   padding: 9px 13px;
-  border: 1px solid #dcebc6;
+  border: 1px solid #DCEBC6;
   border-radius: 30px;
   background: var(--color-primary-soft);
-  color: #527c20;
-  font-size: 11px;
+  color: #527C20;
+  font-size: 10px;
   font-weight: 700;
 }
 
@@ -127,23 +68,36 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #79b72d;
+  background: #79B72D;
 }
+
+
+/* =====================================
+   STAT CARDS
+===================================== */
 
 .dashboard-stat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 17px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 21px;
 }
 
 .dashboard-stat-card {
   min-width: 0;
-  padding: 21px;
+  padding: 20px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.dashboard-stat-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .dashboard-stat-top {
@@ -151,12 +105,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 
 .dashboard-stat-top > span {
   color: var(--color-text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -165,11 +119,11 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 39px;
-  height: 39px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: var(--color-primary-soft);
-  color: #689b25;
+  color: #689B25;
 }
 
 .dashboard-stat-card > strong {
@@ -177,25 +131,30 @@
   margin-bottom: 5px;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.8px;
 }
 
 .dashboard-stat-card > strong.dashboard-fee-value {
-  font-size: clamp(19px, 2vw, 25px);
+  font-size: clamp(18px, 2vw, 24px);
   overflow-wrap: anywhere;
 }
 
 .dashboard-stat-card > small {
   color: var(--color-text-muted);
-  font-size: 11px;
+  font-size: 10px;
 }
 
+
+/* =====================================
+   GYM CONFIGURATION
+===================================== */
+
 .dashboard-details-card {
-  padding: 23px;
+  padding: 22px;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
@@ -204,24 +163,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 20px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--color-border);
 }
 
-.dashboard-details-heading h2 {
+.dashboard-details-heading h3 {
   margin-bottom: 3px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .dashboard-details-heading p {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .dashboard-details-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 35px;
-  row-gap: 0;
 }
 
 .dashboard-detail-item {
@@ -230,35 +188,40 @@
   justify-content: space-between;
   gap: 16px;
   min-width: 0;
-  padding: 15px 0;
-  border-bottom: 1px solid #eff1ee;
+  padding: 14px 0;
+  border-bottom: 1px solid #EFF1EE;
 }
 
 .dashboard-detail-item > span {
   flex-shrink: 0;
   color: var(--color-text-muted);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .dashboard-detail-item > strong {
   min-width: 0;
   color: var(--color-text);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   text-align: right;
   overflow-wrap: anywhere;
 }
 
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
 .dashboard-empty-state {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-top: 20px;
-  padding: 15px 17px;
-  border: 1px solid #e3ebd8;
-  border-radius: 11px;
-  background: #f8fbf3;
-  color: #638b2b;
+  margin-top: 19px;
+  padding: 15px 16px;
+  border: 1px solid #E3EBD8;
+  border-radius: 10px;
+  background: #F8FBF3;
+  color: #638B2B;
 }
 
 .dashboard-empty-state svg {
@@ -266,76 +229,65 @@
 }
 
 .dashboard-empty-state p {
-  color: #66745b;
-  font-size: 11px;
-  line-height: 1.6;
+  color: #66745B;
+  font-size: 10px;
+  line-height: 1.7;
 }
 
-@media (max-width: 700px) {
-  .dashboard-topbar {
-    min-height: 64px;
-    padding: 0 17px;
-  }
 
-  .dashboard-brand {
-    gap: 8px;
-    font-size: 13px;
-  }
+/* =====================================
+   RESPONSIVE
+===================================== */
 
-  .dashboard-brand-icon {
-    width: 35px;
-    height: 35px;
+@media (max-width: 900px) {
+  .dashboard-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .dashboard-topbar-actions {
-    gap: 9px;
-  }
 
-  .dashboard-gym-label {
-    display: none;
-  }
-
+@media (max-width: 600px) {
   .dashboard-content {
-    width: calc(100% - 32px);
-    padding: 30px 0 40px;
+    padding: 2px 0 25px;
   }
 
   .dashboard-welcome {
     align-items: flex-start;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
+    margin-bottom: 21px;
   }
 
   .dashboard-stat-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 11px;
   }
 
   .dashboard-stat-card {
-    padding: 18px;
+    padding: 17px;
   }
 
   .dashboard-details-card {
-    padding: 18px;
+    padding: 17px;
   }
 
   .dashboard-details-grid {
     grid-template-columns: 1fr;
   }
+
+  .dashboard-detail-item {
+    padding: 13px 0;
+  }
 }
 
-@media (max-width: 380px) {
-  .dashboard-brand {
-    font-size: 11px;
+
+@media (max-width: 360px) {
+  .dashboard-detail-item {
+    flex-direction: column;
+    gap: 5px;
   }
 
-  .dashboard-logout {
-    min-height: 36px;
-    padding: 0 9px;
-    font-size: 11px;
-  }
-
-  .dashboard-content {
-    width: calc(100% - 24px);
+  .dashboard-detail-item > strong {
+    text-align: left;
   }
 }

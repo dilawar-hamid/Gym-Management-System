@@ -13,13 +13,15 @@ import PublicRoute from '../components/routing/PublicRoute';
 import ProtectedRoute from '../components/routing/ProtectedRoute';
 import ComingSoonPage from '../components/common/ComingSoonPage';
 
+import AppLayout from '../layouts/AppLayout';
+
 import LoginPage from '../pages/auth/LoginPage';
 import SignupPage from '../pages/auth/SignupPage';
 import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage';
 import QuickSetup from '../pages/setup/QuickSetup';
 import Dashboard from '../pages/dashboard/Dashboard';
 
-// Landing redirect based on the current demo session and setup status.
+
 function HomeRedirect() {
   const { isAuthenticated, isSetupComplete } = useApp();
 
@@ -39,8 +41,7 @@ function HomeRedirect() {
   );
 }
 
-// Signup automatically activates the new demo account.
-// PublicRoute redirects the authenticated owner to Quick Setup.
+
 function SignupRoutePage() {
   const { registerAccount } = useApp();
 
@@ -51,8 +52,7 @@ function SignupRoutePage() {
   );
 }
 
-// Login checks the demo account credentials.
-// PublicRoute handles the destination after successful login.
+
 function LoginRoutePage() {
   const { login } = useApp();
 
@@ -63,6 +63,7 @@ function LoginRoutePage() {
   );
 }
 
+
 function ForgotPasswordRoutePage() {
   return (
     <PublicRoute>
@@ -71,7 +72,7 @@ function ForgotPasswordRoutePage() {
   );
 }
 
-// Quick Setup belongs to the signed-in owner.
+
 function SetupRoutePage() {
   const {
     currentAccount,
@@ -105,33 +106,35 @@ function SetupRoutePage() {
   );
 }
 
-// Dashboard only renders after the owner completes Quick Setup.
+
 function DashboardRoutePage() {
-  const {
-    currentAccount,
-    logout
-  } = useApp();
+  const { currentAccount } = useApp();
 
   return (
     <ProtectedRoute setupStatus="complete">
-      <Dashboard
-        gymData={currentAccount?.gymProfile}
-        onLogout={logout}
-      />
+      <AppLayout title="Dashboard">
+        <Dashboard
+          gymData={currentAccount?.gymProfile}
+        />
+      </AppLayout>
     </ProtectedRoute>
   );
 }
+
 
 function ProtectedModule({ title, description }) {
   return (
     <ProtectedRoute setupStatus="complete">
-      <ComingSoonPage
-        title={title}
-        description={description}
-      />
+      <AppLayout title={title}>
+        <ComingSoonPage
+          title={title}
+          description={description}
+        />
+      </AppLayout>
     </ProtectedRoute>
   );
 }
+
 
 function NotFoundPage() {
   return (
@@ -147,9 +150,11 @@ function NotFoundPage() {
     >
       <div>
         <h1>Page not found</h1>
+
         <p style={{ margin: '12px 0 20px' }}>
           The page you are looking for does not exist.
         </p>
+
         <Link to={ROUTES.HOME}>
           Back to Home
         </Link>
@@ -158,9 +163,11 @@ function NotFoundPage() {
   );
 }
 
+
 function AppRouter() {
   return (
     <Routes>
+
       <Route
         path={ROUTES.HOME}
         element={<HomeRedirect />}
@@ -325,6 +332,7 @@ function AppRouter() {
         path="*"
         element={<NotFoundPage />}
       />
+
     </Routes>
   );
 }

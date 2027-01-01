@@ -1,7 +1,5 @@
-
 import {
   Dumbbell,
-  LogOut,
   Users,
   CreditCard,
   CalendarDays,
@@ -10,12 +8,16 @@ import {
 
 import './Dashboard.css';
 
-function Dashboard({ gymData, onLogout }) {
+
+function Dashboard({ gymData }) {
   const gymName = gymData?.gymName || 'Your Gym';
   const ownerName = gymData?.ownerName || 'Gym Owner';
   const currency = gymData?.currency || 'PKR';
 
-  const monthlyFee = Number(gymData?.monthlyFee || 0).toLocaleString();
+  const monthlyFee = Number(
+    gymData?.monthlyFee || 0
+  ).toLocaleString();
+
   const duration = gymData?.duration || '30';
 
   const details = [
@@ -30,43 +32,24 @@ function Dashboard({ gymData, onLogout }) {
   ];
 
   return (
-    <main className="dashboard-page">
-      <header className="dashboard-topbar">
-        <div className="dashboard-brand">
-          <div className="dashboard-brand-icon">
-            <Dumbbell size={21} />
-          </div>
-          <span>GYM MANAGEMENT</span>
-        </div>
-
-        <div className="dashboard-topbar-actions">
-          <span className="dashboard-gym-label">
-            {gymName}
-          </span>
-
-          <button
-            type="button"
-            className="dashboard-logout"
-            onClick={onLogout}
-          >
-            <LogOut size={17} />
-            Logout
-          </button>
-        </div>
-      </header>
+    <div className="dashboard-page">
 
       <div className="dashboard-content">
+
+        {/* Welcome Section */}
+
         <section className="dashboard-welcome">
+
           <div>
             <span className="dashboard-eyebrow">
               WORKSPACE OVERVIEW
             </span>
 
-            <h1>Welcome, {ownerName}</h1>
+            <h2>Welcome, {ownerName}</h2>
 
             <p>
-              Your gym workspace is ready. Here's your initial
-              configuration at a glance.
+              Here's an overview of your gym workspace.
+              Manage your daily operations from one place.
             </p>
           </div>
 
@@ -74,24 +57,36 @@ function Dashboard({ gymData, onLogout }) {
             <span className="dashboard-status-dot" />
             Setup completed
           </div>
+
         </section>
 
+
+        {/* Overview Cards */}
+
         <section className="dashboard-stat-grid">
+
           <article className="dashboard-stat-card">
+
             <div className="dashboard-stat-top">
               <span>Total Members</span>
+
               <div className="dashboard-stat-icon">
                 <Users size={21} />
               </div>
             </div>
 
             <strong>0</strong>
+
             <small>No members added yet</small>
+
           </article>
 
+
           <article className="dashboard-stat-card">
+
             <div className="dashboard-stat-top">
               <span>Default Monthly Fee</span>
+
               <div className="dashboard-stat-icon">
                 <CreditCard size={21} />
               </div>
@@ -100,53 +95,86 @@ function Dashboard({ gymData, onLogout }) {
             <strong className="dashboard-fee-value">
               {currency} {monthlyFee}
             </strong>
+
             <small>Your default membership fee</small>
+
           </article>
 
+
           <article className="dashboard-stat-card">
+
             <div className="dashboard-stat-top">
               <span>Membership Duration</span>
+
               <div className="dashboard-stat-icon">
                 <CalendarDays size={21} />
               </div>
             </div>
 
             <strong>{duration}</strong>
+
             <small>Days per membership cycle</small>
+
           </article>
+
         </section>
 
+
+        {/* Gym Configuration */}
+
         <section className="dashboard-details-card">
+
           <div className="dashboard-details-heading">
+
             <div className="dashboard-details-icon">
               <Building2 size={20} />
             </div>
 
             <div>
-              <h2>Gym Configuration</h2>
-              <p>Your saved gym information and preferences.</p>
+              <h3>Gym Configuration</h3>
+
+              <p>
+                Your saved gym information and preferences.
+              </p>
             </div>
+
           </div>
 
+
           <div className="dashboard-details-grid">
+
             {details.map(([label, value]) => (
-              <div className="dashboard-detail-item" key={label}>
+              <div
+                className="dashboard-detail-item"
+                key={label}
+              >
                 <span>{label}</span>
                 <strong>{value}</strong>
               </div>
             ))}
+
           </div>
+
         </section>
 
+
+        {/* Empty State */}
+
         <div className="dashboard-empty-state">
+
           <Dumbbell size={19} />
+
           <p>
-            Your workspace is ready. Member management and
-            fee collection will be added in the next development phases.
+            Your workspace is ready. Member management
+            and fee collection will be available in their
+            upcoming development phases.
           </p>
+
         </div>
+
       </div>
-    </main>
+
+    </div>
   );
 }
 
