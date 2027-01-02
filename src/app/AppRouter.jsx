@@ -20,7 +20,8 @@ import SignupPage from '../pages/auth/SignupPage';
 import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage';
 import QuickSetup from '../pages/setup/QuickSetup';
 import Dashboard from '../pages/dashboard/Dashboard';
-
+import MembersPage from '../pages/members/MembersPage';
+import AddMemberPage from '../pages/members/AddMemberPage';
 
 function HomeRedirect() {
   const { isAuthenticated, isSetupComplete } = useApp();
@@ -121,6 +122,39 @@ function DashboardRoutePage() {
   );
 }
 
+function MembersRoutePage() {
+  const { currentAccount } = useApp();
+
+  return (
+    <ProtectedRoute setupStatus="complete">
+      <AppLayout title="Members">
+        <MembersPage
+          members={currentAccount?.members || []}
+          gymProfile={currentAccount?.gymProfile || {}}
+        />
+      </AppLayout>
+    </ProtectedRoute>
+  );
+}
+
+
+function AddMemberRoutePage() {
+  const {
+    currentAccount,
+    addMember
+  } = useApp();
+
+  return (
+    <ProtectedRoute setupStatus="complete">
+      <AppLayout title="Add Member">
+        <AddMemberPage
+          gymProfile={currentAccount?.gymProfile || {}}
+          onAddMember={addMember}
+        />
+      </AppLayout>
+    </ProtectedRoute>
+  );
+}
 
 function ProtectedModule({ title, description }) {
   return (
@@ -200,24 +234,14 @@ function AppRouter() {
 
       <Route
         path={ROUTES.MEMBERS}
-        element={
-          <ProtectedModule
-            title="Members"
-            description="Member registration, member profiles, search and membership management will be developed here."
-          />
-        }
+        element={<MembersRoutePage />}
       />
 
       <Route
         path={ROUTES.MEMBER_CREATE}
-        element={
-          <ProtectedModule
-            title="Add Member"
-            description="The member registration form will be implemented in the Members phase."
-          />
-        }
+        element={<AddMemberRoutePage />}
       />
-
+      
       <Route
         path={ROUTES.MEMBER_DETAILS}
         element={
