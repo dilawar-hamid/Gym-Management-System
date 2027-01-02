@@ -2,12 +2,346 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>gym</title>
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <meta
+      name="theme-color"
+      content="#A7E635"
+    />
+
+    <meta
+      name="description"
+      content="Manage gym members, memberships, payments and daily gym operations in one workspace."
+    />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta
+      name="apple-mobile-web-app-title"
+      content="Gym Manager"
+    />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link
+      rel="icon"
+      href="/logo.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon-180x180.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <title>Gym Management System</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-width: 320px;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: #F4F5F6;
+        font-family: Arial, sans-serif;
+      }
+
+      .boot-screen {
+        display: flex;
+        min-height: 100vh;
+        min-height: 100dvh;
+        width: 100%;
+        background: #F4F5F6;
+      }
+
+      .boot-sidebar {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        width: 270px;
+        min-height: 100vh;
+        padding: 24px 16px;
+        background: #151716;
+      }
+
+      .boot-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 35px;
+      }
+
+      .boot-brand-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+        background: #A7E635;
+      }
+
+      .boot-brand-name {
+        width: 145px;
+        height: 13px;
+        border-radius: 5px;
+        background: #384038;
+      }
+
+      .boot-workspace {
+        height: 63px;
+        margin-bottom: 32px;
+        border: 1px solid #303730;
+        border-radius: 10px;
+        background: #202620;
+      }
+
+      .boot-nav-heading {
+        width: 82px;
+        height: 8px;
+        margin: 0 0 14px 10px;
+        border-radius: 5px;
+        background: #343D34;
+      }
+
+      .boot-nav-item {
+        height: 42px;
+        margin-bottom: 7px;
+        border-radius: 9px;
+        background: #202620;
+      }
+
+      .boot-nav-item.active {
+        background: #34452A;
+      }
+
+      .boot-sidebar-footer {
+        height: 53px;
+        margin-top: auto;
+        border-top: 1px solid #303730;
+      }
+
+      .boot-main {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .boot-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        padding: 0 34px;
+        border-bottom: 1px solid #E5E9E5;
+        background: #FFFFFF;
+      }
+
+      .boot-title {
+        width: 145px;
+        height: 20px;
+        border-radius: 5px;
+      }
+
+      .boot-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+
+      .boot-content {
+        padding: 34px;
+      }
+
+      .boot-heading {
+        width: min(300px, 65%);
+        height: 29px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+      }
+
+      .boot-subheading {
+        width: min(420px, 85%);
+        height: 12px;
+        margin-bottom: 30px;
+        border-radius: 5px;
+      }
+
+      .boot-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .boot-stat {
+        height: 130px;
+        border: 1px solid #E5E9E5;
+        border-radius: 13px;
+        background: #FFFFFF;
+      }
+
+      .boot-panel {
+        height: 250px;
+        border: 1px solid #E5E9E5;
+        border-radius: 13px;
+        background: #FFFFFF;
+      }
+
+      .boot-shimmer {
+        position: relative;
+        overflow: hidden;
+        background: #E9EDE8;
+      }
+
+      .boot-shimmer::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        transform: translateX(-100%);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.7),
+          transparent
+        );
+        animation: boot-shimmer 1.5s infinite;
+      }
+
+      .boot-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @keyframes boot-shimmer {
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      @media (max-width: 850px) {
+        .boot-sidebar {
+          display: none;
+        }
+
+        .boot-topbar {
+          height: 68px;
+          padding: 0 20px;
+        }
+
+        .boot-content {
+          padding: 25px 21px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .boot-topbar {
+          height: 63px;
+          padding: 0 16px;
+        }
+
+        .boot-content {
+          padding: 22px 15px;
+        }
+
+        .boot-stats {
+          grid-template-columns: 1fr;
+          gap: 11px;
+        }
+
+        .boot-stat {
+          height: 100px;
+        }
+
+        .boot-panel {
+          height: 210px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-shimmer::after {
+          animation: none;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        class="boot-screen"
+        role="status"
+        aria-label="Loading Gym Management System"
+      >
+        <span class="boot-sr-only">
+          Loading your gym workspace...
+        </span>
+
+        <aside class="boot-sidebar" aria-hidden="true">
+          <div class="boot-brand">
+            <div class="boot-brand-icon"></div>
+            <div class="boot-brand-name"></div>
+          </div>
+
+          <div class="boot-workspace"></div>
+
+          <div class="boot-nav-heading"></div>
+          <div class="boot-nav-item active"></div>
+
+          <div class="boot-nav-heading" style="margin-top: 25px"></div>
+          <div class="boot-nav-item"></div>
+          <div class="boot-nav-item"></div>
+          <div class="boot-nav-item"></div>
+          <div class="boot-nav-item"></div>
+
+          <div class="boot-sidebar-footer"></div>
+        </aside>
+
+        <div class="boot-main">
+          <header class="boot-topbar">
+            <div class="boot-title boot-shimmer"></div>
+            <div class="boot-avatar boot-shimmer"></div>
+          </header>
+
+          <main class="boot-content">
+            <div class="boot-heading boot-shimmer"></div>
+            <div class="boot-subheading boot-shimmer"></div>
+
+            <div class="boot-stats">
+              <div class="boot-stat"></div>
+              <div class="boot-stat"></div>
+              <div class="boot-stat"></div>
+            </div>
+
+            <div class="boot-panel"></div>
+          </main>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

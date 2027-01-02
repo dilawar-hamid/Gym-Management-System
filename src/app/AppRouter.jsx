@@ -6,12 +6,14 @@ import {
   useNavigate
 } from 'react-router-dom';
 
+import { lazy } from 'react';
+
 import { useApp } from '../context/AppContext';
 import { ROUTES } from './routeConfig';
 
 import PublicRoute from '../components/routing/PublicRoute';
 import ProtectedRoute from '../components/routing/ProtectedRoute';
-import ComingSoonPage from '../components/common/ComingSoonPage';
+
 
 import AppLayout from '../layouts/AppLayout';
 
@@ -19,9 +21,15 @@ import LoginPage from '../pages/auth/LoginPage';
 import SignupPage from '../pages/auth/SignupPage';
 import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage';
 import QuickSetup from '../pages/setup/QuickSetup';
-import Dashboard from '../pages/dashboard/Dashboard';
 import MembersPage from '../pages/members/MembersPage';
 import AddMemberPage from '../pages/members/AddMemberPage';
+const ComingSoonPage = lazy(
+  () => import('../components/common/ComingSoonPage')
+);
+
+const Dashboard = lazy(
+  () => import('../pages/dashboard/Dashboard')
+);
 
 function HomeRedirect() {
   const { isAuthenticated, isSetupComplete } = useApp();
@@ -241,7 +249,7 @@ function AppRouter() {
         path={ROUTES.MEMBER_CREATE}
         element={<AddMemberRoutePage />}
       />
-      
+
       <Route
         path={ROUTES.MEMBER_DETAILS}
         element={

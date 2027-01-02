@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react';
+import {
+  Suspense,
+  useEffect,
+  useState
+} from 'react';
 
 import {
   NavLink,
   useLocation
 } from 'react-router-dom';
+
+import AppPageSkeleton from '../components/common/AppPageSkeleton';
 
 import {
   Dumbbell,
@@ -373,7 +379,9 @@ function AppLayout({ title, children }) {
         {/* Page Content */}
 
         <main className="app-page-content">
-          {children}
+          <Suspense fallback={<AppPageSkeleton />}>
+            {children}
+          </Suspense>
         </main>
 
       </div>
